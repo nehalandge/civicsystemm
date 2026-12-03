@@ -1,0 +1,6 @@
+{
+  "name": "Nagpur Civic — Smart Issue Reporting",
+  "description": "A web-based civic issue intake, routing, tracking, and resolution platform for the Nagpur Municipal Pilot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
