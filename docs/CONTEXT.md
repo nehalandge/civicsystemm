@@ -1,0 +1,26 @@
+# Project Context
+
+- **Project Name:** Smart Civic Issue Reporting System (Nagpur Civic Pilot)
+- **Project Purpose:** Mobile-responsive civic issue intake, triage, department routing, field resolution, and audit tracking platform for municipal operations.
+- **Target Users:**
+  - `citizen`: Resident reporters (Nagpur pilot wards: Ward 09, 14, 18, 22)
+  - `admin`: Municipal triage operators
+  - `department_officer`: Department-scoped supervisors (`Stormwater & Drainage`, `Roads & Engineering`, `Electrical / Streetlights`, `Solid Waste Management`)
+  - `field_worker`: On-site field crew assigned to cases
+  - `operations_lead`: Pilot service-health & KPI lead
+  - `auditor`: Read-only compliance auditor
+  - `system_admin`: Technical configuration administrator (PRD §15; mapped to admin/ops config boundaries)
+- **Core Modules:** Auth & Account Management, Complaint Submission & Tracking, Admin Triage & Duplicate Review, Department Queue & Field Evidence, Notifications (with idempotency & retry), Operations Metrics & CSV Export, Immutable Audit Log, Service Configuration.
+- **Technology Stack:** MERN — MongoDB (Mongoose), Express.js, React (Vite, existing in `src/`), Node.js.
+- **Backend Architecture:** Layered Express REST API (`/api/v1`) under `backend/src/` using Routes → Controllers → Services → Repositories → Mongoose Models, with centralized middleware for Auth, RBAC/Scope, Validation, Rate Limiting, and Error Handling.
+- **Database:** MongoDB via Mongoose (`MONGODB_URI`).
+- **Authentication Strategy:** JWT access tokens (`httpOnly` cookie + `Authorization: Bearer` support) with `bcryptjs` password hashing, session expiry, and failed-attempt rate limiting/lockout.
+- **Authorization Strategy:** Deny-by-default server-side RBAC + record-level scope checks (citizen ownership, department scope, assigned worker scope).
+- **Important Integrations:** Email delivery adapter (SMTP when configured, queued/logged fallback when unconfigured); Private local file storage (`backend/uploads/`) served only via authorized API; Manual address/landmark fallback for maps/geocoding.
+- **Current Implementation Status:** Frontend prototype exists in `src/` using `localStorage`; backend documentation and `backend/` implementation in progress.
+- **Current Development Phase:** Phase 1 — MVP Pilot Backend (P0 + core P1 endpoints matching existing frontend).
+- **Important Constraints:**
+  - Leave `src/` frontend untouched for now (uses `localStorage` until wired later).
+  - Non-emergency reporting only (112 disclaimer in product).
+  - All timestamps stored in UTC/epoch and formatted/displayed in IST (`Asia/Kolkata`).
+  - No public complaint feed or exposure of internal staff notes/citizen PII.
