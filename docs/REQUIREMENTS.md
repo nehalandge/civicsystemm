@@ -1,5 +1,7 @@
 # Backend Requirements
 
+> Status remains **Pending** until the requirement has database-backed integration coverage; route presence alone does not count as completion. See `/docs/TODO.md` for implementation and verification gaps.
+
 Derived from `public/assets/aistudio/Smart_Civic_Issue_Reporting_System_PRD_f06c902d.pdf` (v1.0) and existing frontend (`src/types/civic.ts`, `src/context/CivicContext.tsx`).
 
 ## Authentication & Account

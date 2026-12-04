@@ -12,12 +12,12 @@
   - `system_admin`: Technical configuration administrator (PRD §15; mapped to admin/ops config boundaries)
 - **Core Modules:** Auth & Account Management, Complaint Submission & Tracking, Admin Triage & Duplicate Review, Department Queue & Field Evidence, Notifications (with idempotency & retry), Operations Metrics & CSV Export, Immutable Audit Log, Service Configuration.
 - **Technology Stack:** MERN — MongoDB (Mongoose), Express.js, React (Vite, existing in `src/`), Node.js.
-- **Backend Architecture:** Layered Express REST API (`/api/v1`) under `backend/src/` using Routes → Controllers → Services → Repositories → Mongoose Models, with centralized middleware for Auth, RBAC/Scope, Validation, Rate Limiting, and Error Handling.
+- **Backend Architecture:** Express REST API (`/api/v1`) under `backend/src/`; routes currently call Mongoose models directly, with shared authentication, role/scope checks, request validation, rate limiting, and error middleware. Controller/service/repository separation remains planned work.
 - **Database:** MongoDB via Mongoose (`MONGODB_URI`).
 - **Authentication Strategy:** JWT access tokens (`httpOnly` cookie + `Authorization: Bearer` support) with `bcryptjs` password hashing, session expiry, and failed-attempt rate limiting/lockout.
 - **Authorization Strategy:** Deny-by-default server-side RBAC + record-level scope checks (citizen ownership, department scope, assigned worker scope).
 - **Important Integrations:** Email delivery adapter (SMTP when configured, queued/logged fallback when unconfigured); Private local file storage (`backend/uploads/`) served only via authorized API; Manual address/landmark fallback for maps/geocoding.
-- **Current Implementation Status:** Frontend prototype exists in `src/` using `localStorage`; backend documentation and `backend/` implementation in progress.
+- **Current Implementation Status:** Frontend prototype remains on `localStorage`; backend foundations and most documented route groups exist. MongoDB integration, complete workflow/security coverage, reliable queued mail delivery, and frontend wiring still need integration testing and follow-up work.
 - **Current Development Phase:** Phase 1 — MVP Pilot Backend (P0 + core P1 endpoints matching existing frontend).
 - **Important Constraints:**
   - Leave `src/` frontend untouched for now (uses `localStorage` until wired later).

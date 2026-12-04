@@ -31,10 +31,10 @@ Repository (Mongoose queries, projections, pagination)
 MongoDB
 ```
 
-## Layer Responsibilities
-- **Routes (`src/routes/`):** Endpoint bindings and middleware chains only.
-- **Controllers (`src/controllers/`):** Extract validated request data, call services, format uniform `{ success, data, meta }` responses.
-- **Services (`src/services/`):** Enforce workflow state machine, role/department/ownership scoping, duplicate matching, audit logging, and notification triggering.
-- **Repositories (`src/repositories/`):** Encapsulate Mongoose persistence and lean queries; no business rules.
-- **Models (`src/models/`):** Mongoose schemas, indexes, and DB constraints.
-- **Middlewares (`src/middlewares/`):** JWT auth, RBAC, Zod/schema validation, Multer private upload filtering, rate limiting, centralized error handler.
+## Current Implementation Shape
+- `backend/src/routes.js` currently contains endpoint handlers and some business logic in one module; controller/service/repository separation remains TODO.
+- `backend/src/models.js` defines Mongoose schemas and indexes.
+- `backend/src/middleware.js` handles JWT auth, role checks, request field allowlists, correlation IDs, and audit writes.
+- `backend/src/app.js` configures Express security middleware and the shared error response.
+- `backend/src/integrations/` contains the SMTP adapter. Uploads are private and streamed only after case-scope checks.
+- Request bodies use per-route field allowlists and field checks; broad Zod schemas and complete query validation are not yet implemented.

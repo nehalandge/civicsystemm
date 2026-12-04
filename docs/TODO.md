@@ -1,15 +1,16 @@
 # Backend Implementation TODO
 
 - [x] Persistent AI context system (`/docs`)
-- [ ] Backend folder structure, `package.json`, `.env.example`, config & logger
-- [ ] Mongoose models & repositories (`User`, `ComplaintCase`, `Attachment`, `AuditEvent`, `NotificationEvent`, `ServiceConfig`, `IdempotencyRecord`, `RevokedToken`, `PasswordResetToken`)
-- [ ] Seed script for Nagpur pilot users, cases, audit events, notifications, and service config
-- [ ] Centralized error handler, correlation IDs, rate limiting, security headers & Zod validation middleware
-- [ ] Auth & user profile module (register, login, logout, forgot/reset password, staff provisioning, profile update)
-- [ ] Private attachment upload & authorized streaming module
-- [ ] Complaint intake, citizen tracking, clarification, withdrawal & feedback module
-- [ ] Admin triage, duplicate review, assignment, reject, info-request & reopen module
-- [ ] Department queue, worker assignment, field progress, evidence & verification module
-- [ ] Operations KPIs, PII-free CSV export, notifications/retry, audit log & service config module
-- [ ] Unit & integration test suite (`node --test` + `supertest`)
-- [ ] Root `README.md` cleanup and documentation update
+- [x] Backend package, configuration, Express bootstrap, shared errors and correlation IDs
+- [x] MongoDB/Mongoose schemas and core auth, case, audit, notification, attachment and config endpoints
+- [x] Auth, citizen case lifecycle, triage, worker assignment, evidence, operations and audit route foundations
+- [x] Private image upload and authorized file streaming
+- [x] Root README cleanup and local setup documentation
+- [ ] Split route logic into controller/service/repository modules; validate all query and action schemas
+- [ ] Complete notification retry delivery, SMTP outage queue processing and delivery observability
+- [ ] Implement production-grade duplicate proximity matching and complete operations ageing metrics
+- [ ] Add integration tests with MongoDB and verify every role/scope and workflow action
+- [ ] Add database-backed audit immutability enforcement and multi-instance rate limiting
+- [ ] Wire the existing frontend to the API and replace local-storage demo auth
+- [x] Add the guarded development-only demo persona switch endpoint documented in the API contract
+- [ ] Review production configuration (TLS, secrets, SMTP, storage, backups, monitoring)

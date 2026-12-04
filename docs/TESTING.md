@@ -1,6 +1,6 @@
 # Testing Strategy
 
-Tests run under `backend/tests/` using Node's built-in test runner (`node --test`) and `supertest` against the Express app wired with deterministic in-memory repositories (so tests run offline without external DB dependencies).
+Tests run under `backend/tests/` using Node's built-in test runner (`node --test`). The current suite checks pilot enums, declared lifecycle transitions, standard errors/correlation IDs, anonymous access denial, and rejection of a client-supplied registration role. These checks do not yet exercise database-backed routes or full role isolation; those need a MongoDB integration test setup.
 
 ## Test Coverage Priorities
 1. **Unit & Service Tests (`tests/unit/`):**

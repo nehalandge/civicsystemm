@@ -1,24 +1,20 @@
-<<<<<<< HEAD
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Smart Civic Issue Reporting System
 
-# Run and deploy your AI Studio app
+Nagpur civic pilot frontend and REST API for citizen reports, municipal triage, field work, and audit tracking.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/fcc873d8-43e0-444f-a163-70acf548aa4a
+- Frontend: React, TypeScript, Vite
+- Backend: Node.js 20+, Express, MongoDB, Mongoose
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+1. Install frontend packages with `npm install` and start the UI with `npm run dev`.
+2. In `backend/`, install packages with `npm install`.
+3. Copy `backend/.env.example` to `backend/.env`; set `MONGODB_URI` and a private `JWT_SECRET`.
+4. Start MongoDB, then run `npm run seed` once in `backend/`.
+5. Start the API with `npm run dev` in `backend/` (port 4000 by default).
 
+Set `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` only for the first seed run to create the first administrator. Do not use demo credentials in production. Configure SMTP to send account reset and case update emails.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-=======
-# civicsystemm
->>>>>>> b6522a35fa0beaa2f8ac8e9f87ec512992862c86
+The API contract, requirements, deployment notes, and implementation status are in [`docs/CONTEXT.md`](docs/CONTEXT.md). The frontend remains a local-storage prototype and is not yet wired to the API.

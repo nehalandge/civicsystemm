@@ -5,7 +5,7 @@ All responses follow a consistent envelope:
 - Error: `{ "success": false, "message": "...", "code": "...", "errors": [...], "correlationId": "..." }`
 
 ## Health
-- `GET /api/v1/health` — Public (minimal status) / Detailed DB status for ops.
+- `GET /api/v1/health` — Public. Returns application status, MongoDB connection state, and UTC timestamp.
 
 ## Auth (`/api/v1/auth`)
 - `POST /api/v1/auth/register` — Public. Body: `{ name, email, password, wardPreference? }`. Forces `role: "citizen"`. Returns `{ token, user }` (201).
@@ -44,7 +44,7 @@ All responses follow a consistent envelope:
 - `POST /api/v1/cases/:refId/notes` — `admin`, `department_officer`, `operations_lead`. Body: `{ note }`. Appends staff-only internal note. (201).
 
 ## Department & Field Operations (`/api/v1/cases/:refId/...`)
-- `POST /api/v1/cases/:refId/assign-worker` — `department_officer` (same department) or `admin`. Body: `{ workerId }` (or `{ workerName }`). Verifies active eligible worker in department scope. (200).
+- `POST /api/v1/cases/:refId/assign-worker` — `department_officer` (same department) or `admin`. Body: `{ workerId }`. Verifies active eligible worker in department scope. (200).
 - `POST /api/v1/cases/:refId/start-work` — `field_worker` (assigned worker only). Transitions `assigned` → `in_progress`. (200).
 - `POST /api/v1/cases/:refId/field-evidence` — `field_worker` (assigned worker only). Body: `{ workerNote, attachmentId }`. Transitions `in_progress` → `pending_verification`. (200).
 - `POST /api/v1/cases/:refId/verify` — `department_officer` (same department) or `admin`. Body: `{ outcome: 'resolved' | 'returned', closureNote }`. Checks category-required resolution evidence when `outcome === 'resolved'`. (200).
